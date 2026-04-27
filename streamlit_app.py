@@ -1,6 +1,23 @@
 import streamlit as st
+import pandas as pd
+import joblib
 
-st.title("🎈 My new app")
-st.write(
-    "Let's start building! For help and inspiration, head over to [docs.streamlit.io](https://docs.streamlit.io/)."
-)
+model = joblib.load('rgv_model.pkl')
+
+st.title("🌵 RGV Dash")
+st.subheader("Delivery Time Predictor")
+
+distance = st.slider("Distance (miles)", 0.5, 10.0, 3.0)
+time_of_day = st.slider("Time of day", 6, 23, 13)
+rush_hour = st.checkbox("Rush hour?")
+
+if st.button("Predict Delivery Time"):
+    input_data = pd.DataFrame({
+        'distance_miles': ,
+        'time_of_day': ,
+        'is_peak': })
+    
+    prediction = model.predict(input_data)[0]
+    st
+    
+
